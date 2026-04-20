@@ -1,0 +1,204 @@
+/* RESET BÁSICO */
+/* Remove margens e padding padrão, organiza a tela com flexbox */
+body{
+    margin: 0; /* remove margem padrão do navegador */
+    padding: 0; /* remove espaçamento interno */
+    min-height: 100dvh; /* ocupa altura total da tela */
+    height: 100dvh;
+    width: 100dvw;
+    display: flex; /* ativa flexbox */
+    align-items: center; /* centraliza verticalmente */
+    justify-content: center; /* centraliza horizontalmente */
+    flex-direction: column; /* organiza elementos em coluna */
+   
+    overflow-x: hidden;
+  
+    
+    
+}
+
+
+/* ❤️ CORAÇÃO */
+/* Cria a base do coração */
+.heart{
+    height: 50px;
+    width: 50px;
+    background: #f20044; /* cor vermelha */
+
+    position: relative; /* necessário para pseudo-elementos */
+    transform: rotate(-45deg); /* gira para formar coração */
+
+    /* brilho intenso ao redor do coração */
+    box-shadow: 
+        -10px 10px 90px #ff2a6d,
+        0px 40px 320px #b30c41,
+        0px 80px 700px #ff0051;
+
+    filter: drop-shadow(0 0 30px #ff2a6d); /* brilho extra */
+
+    animation: heart 0.6s linear infinite; /* faz pulsar */
+
+    z-index: 5; /* fica acima de outros elementos */
+}
+
+
+/* ANIMAÇÃO DO CORAÇÃO */
+/* Faz o coração crescer e encolher continuamente */
+@keyframes heart{
+    0%{
+        transform: rotate(-45deg) scale(1.07); /* maior */
+    }
+    80%{
+        transform: rotate(-45deg) scale(1.0); /* normal */
+    }
+    100%{
+        transform: rotate(-45deg) scale(0.8); /* menor */
+    }
+}
+
+
+/* PARTES DO CORAÇÃO */
+/* Cria as duas bolinhas que formam o topo do coração */
+.heart:before,
+.heart:after{
+    content: ''; /* necessário para pseudo-elementos */
+    position: absolute; /* posicionamento relativo ao coração */
+    height: 50px;
+    width: 50px;
+    background: #f20044; /* mesma cor do coração */
+    border-radius: 50px; /* deixa redondo */
+}
+
+/* lado esquerdo do topo */
+.heart:before{
+    top: -50%; /* sobe */
+    box-shadow: -10px -10px 90px #f20044; /* brilho lateral */
+}
+
+/* lado direito do topo */
+.heart:after{
+    right: -50%; /* move para direita */
+    box-shadow: 10px 10px 90px #f20044; /* brilho lateral */
+}
+
+
+/* TEXTO */
+/* Estilo do parágrafo principal */
+p{
+    color: aliceblue; /* cor clara */
+    text-align: center; /* centraliza texto */
+    font-family: 'Times New Roman', Times, serif; /* fonte elegante */
+    font-style: oblique; /* estilo inclinado */
+    margin-top: 40px; /* espaçamento acima */
+    z-index: 5; /* fica acima do fundo */
+    position: relative; /* para sobrepor sobre o carrossel */
+}
+
+
+/* CARROSSEL (FUNDO) */
+/* Container que ocupa toda a tela */
+.carrossel {
+    position: fixed; /* sempre visível no fundo */
+    top:0;
+    left:0;
+    width: 100%; /* largura total */
+    height: 100%; /* altura total */
+    overflow: hidden; /* esconde excesso */
+    z-index: 0; /* fica atrás de tudo */
+    inset: 0;
+}
+
+
+/* IMAGENS DO CARROSSEL */
+/* Estilo padrão das imagens */
+.marinha{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* cobre toda a tela sem distorcer */
+    object-position: center; /* centraliza a imagem */
+    opacity: 0; /* começa invisível */
+    transition: opacity 1s; /* transição suave */
+    filter: brightness(70%); /* escurece levemente */
+    transform: scale(1); /* escala inicial */
+    z-index: 1; /* acima do fundo */
+}
+
+/* IMAGEM ATIVA */
+/* Apenas uma imagem aparece por vez */
+.marinha.ativo {
+    opacity: 1; /* torna visível */
+    animation: zoom 6s ease-in-out; /* efeito zoom suave */
+}
+
+/* IMAGEM PRINCIPAL (ritinha) */
+/* Para a imagem inicial destacada */
+.ritinha{
+    position: absolute;
+    
+    width: 100vw; /* largura da tela */
+    height: 100vh; /* altura da tela */
+    object-fit: cover; /* cobre todo o espaço */
+    z-index: 1; /* acima do fundo, mas abaixo do texto */
+}
+
+
+/* BOTÃO */
+/* Estilo do botão de interação */
+.botao{
+    position: absolute;
+    bottom: 30px; /* distância do rodapé */
+    width: 90px;
+    height: 40px;
+    background-color: #c90040; /* cor base */
+    box-shadow: 
+        -10px 10px 90px #ff2a6d,
+        0px 40px 320px #b30c41,
+        0px 80px 700px #ff0051; /* brilho do botão */
+    color:white; /* texto branco */
+    border: 2px solid black; /* borda */
+    border-radius: 30px; /* cantos arredondados */
+    font-family: 'Times New Roman', Times, serif; /* fonte elegante */
+    z-index: 5; /* sobreposto sobre imagens */
+}
+
+/* EFEITO HOVER DO BOTÃO */
+/* Quando passa o mouse sobre o botão */
+.botao:hover{
+    background: #f83d6c; /* muda cor */
+    box-shadow: 
+        0 0 10px #af1038, 
+        0 0 40px #ce0f3f, 
+        0 0 80px #860b34; /* brilho intenso */
+}
+
+
+/* EFEITO ZOOM DAS IMAGENS */
+/* Animação de aproximação */
+@keyframes zoom{
+    0%{
+        transform: scale(1); /* normal */
+    }
+    100%{
+        transform: scale(1.15); /* aumenta */
+    }
+}
+
+
+/* 🌊 BRILHO AZUL EMBAIXO */
+/* efeito de luz sobre o fundo */
+.brilho{
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 40%; /* só a parte inferior */
+    background: linear-gradient(
+        to top,
+        rgba(47, 43, 252, 0.678),
+        rgba(11, 87, 163, 0.479),
+        rgba(0, 195, 255, 0.329),
+        transparent
+    );
+    z-index: 2; /* acima das imagens, abaixo do conteúdo */
+    pointer-events: none; /* não bloqueia clique */
+}
